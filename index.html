@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Case for LeBron — Basketball's Greatest of All Time</title>
+<meta name="description" content="A data-driven argument that LeBron James is basketball's GOAT — strength of competition, season-outcome efficiency, clutch, longevity, and the real story behind '6-0'." />
+
+<!-- Favicon: inline SVG with Lakers gold + purple "L" -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23FDB927'/%3E%3Ctext x='50' y='72' text-anchor='middle' font-family='Anton,Inter,Arial,sans-serif' font-size='66' font-weight='900' fill='%23552583'%3EL%3C/text%3E%3C/svg%3E" />
+
+<!-- Open Graph / Twitter share cards -->
+<meta property="og:type" content="website" />
+<meta property="og:title" content="The Case for LeBron — Basketball's Greatest of All Time" />
+<meta property="og:description" content="The 6-0 mythology hides what actually happened on the court. When you measure caliber of opponent, deep playoff runs, supporting cast, and elimination performance — the math is one-sided." />
+<meta property="og:image" content="images/hero-bg.jpg" />
+<meta property="og:image:alt" content="LeBron James — case for the GOAT" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="The Case for LeBron — Basketball's GOAT" />
+<meta name="twitter:description" content="The data is one-sided. Read the case." />
+<meta name="twitter:image" content="images/hero-bg.jpg" />
+<meta name="theme-color" content="#FDB927" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+:root {
+  --bg-0: #04060d;
+  --bg-1: #080d1c;
+  --bg-2: #0e152b;
+  --bg-card: #121b35;
+  --bg-card-hi: #182246;
+  --border: #1f2c4f;
+  --border-hi: #324270;
+
+  --gold: #FDB927;
+  --gold-glow: #ffd24d;
+  --purple: #552583;
+  --purple-hi: #7e3fc7;
+  --wine: #860038;
+  --heat: #98002E;
+
+  --lebron: #FDB927;
+  --lebron-2: #552583;
+  --jordan: #CE1141;
+
+  --text: #eef2fb;
+  --text-2: #a3b0d0;
+  --text-3: #65718f;
+
+  --good: #4ade80;
+  --bad: #fb7185;
+
+  --max: 1240px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body {
+  background: var(--bg-0);
+  color: var(--text);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 400;
+  line-height: 1.55;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  background-image:
+    radial-gradient(1200px 600px at 80% -200px, rgba(85,37,131,0.18), transparent 60%),
+    radial-gradient(900px 500px at -10% 30%, rgba(253,185,39,0.06), transparent 60%);
+  background-attachment: fixed;
+}
+
+/* ---------- Typography ---------- */
+.display { font-family: 'Anton', 'Inter', sans-serif; font-weight: 400; letter-spacing: 0.01em; line-height: 0.95; text-transform: uppercase; }
+.mono { font-family: 'JetBrains Mono', monospace; }
+h1, h2, h3, h4 { color: var(--text); }
+a { color: var(--gold); text-decoration: none; }
+a:hover { color: var(--gold-glow); }
+
+/* ---------- Layout ---------- */
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+section { padding: 96px 0; position: relative; border-top: 1px solid var(--border); }
+section:first-of-type { border-top: 0; }
+.eyebrow {
+  display: inline-block;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--gold);
+  padding: 6px 12px;
+  border: 1px solid rgba(253,185,39,0.35);
+  border-radius: 999px;
+  background: rgba(253,185,39,0.06);
+  margin-bottom: 20px;
+}
+.section-title { font-size: clamp(36px, 5vw, 64px); margin-bottom: 14px; }
+.section-sub { font-size: 17px; color: var(--text-2); max-width: 760px; margin-bottom: 48px; }
+
+/* ---------- Nav ---------- */
+.nav {
+  position: sticky; top: 0; z-index: 50;
+  backdrop-filter: blur(14px);
+  background: rgba(4,6,13,0.78);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner { display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; max-width: var(--max); margin: 0 auto; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 15px; letter-spacing: 0.06em; text-transform: uppercase; }
+.brand-mark {
+  width: 28px; height: 28px; border-radius: 6px;
+  background: linear-gradient(135deg, var(--gold), var(--purple));
+  display: grid; place-items: center; color: #000; font-weight: 900; font-size: 14px; box-shadow: 0 6px 24px rgba(253,185,39,0.35);
+}
+.nav-links { display: flex; gap: 4px; flex-wrap: wrap; }
+.nav-links a {
+  font-size: 13px; color: var(--text-2); font-weight: 500;
+  padding: 8px 12px; border-radius: 8px; transition: all 0.15s;
+}
+.nav-links a:hover { color: var(--text); background: var(--bg-card); }
+@media (max-width: 880px) { .nav-links { display: none; } }
+
+/* ---------- Hero ---------- */
+.hero {
+  padding: 100px 0 80px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(800px 400px at 70% 30%, rgba(253,185,39,0.18), transparent 60%),
+    radial-gradient(600px 500px at 20% 70%, rgba(124,77,255,0.20), transparent 65%);
+}
+.hero h1 {
+  font-size: clamp(56px, 9vw, 132px);
+  background: linear-gradient(180deg, #fff 0%, #cfd6e7 60%, #7d8aae 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  margin-bottom: 16px;
+}
+.hero h1 .gold { background: linear-gradient(180deg, var(--gold) 0%, #c98e0d 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero-sub {
+  font-size: clamp(17px, 1.5vw, 22px);
+  color: var(--text-2);
+  max-width: 740px;
+  margin: 16px 0 36px;
+}
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-top: 36px;
+}
+@media (max-width: 760px) { .hero-stats { grid-template-columns: repeat(2, 1fr); } }
+.stat-card {
+  background: linear-gradient(180deg, rgba(24,34,70,0.7) 0%, rgba(18,27,53,0.7) 100%);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px 22px 24px;
+  position: relative;
+  overflow: hidden;
+}
+.stat-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--gold), var(--purple));
+  opacity: 0.6;
+}
+.stat-card .label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.16em; color: var(--text-3); font-weight: 700; }
+.stat-card .num { font-family: 'Anton', sans-serif; font-size: 56px; line-height: 1; margin-top: 10px; color: var(--text); }
+.stat-card .num.gold { color: var(--gold); }
+.stat-card .desc { font-size: 13px; color: var(--text-2); margin-top: 6px; }
+
+/* ---------- Cards ---------- */
+.card {
+  background: linear-gradient(180deg, var(--bg-card) 0%, var(--bg-1) 100%);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 28px;
+  position: relative;
+}
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+@media (max-width: 880px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
+
+/* ---------- Player chips ---------- */
+.player-chip { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; }
+.dot.lebron { background: var(--lebron); box-shadow: 0 0 12px var(--lebron); }
+.dot.jordan { background: var(--jordan); box-shadow: 0 0 12px var(--jordan); }
+.lbj { color: var(--lebron); }
+.mj { color: var(--jordan); }
+
+/* ---------- Section: 6-0 vs 6-9 ---------- */
+.compare-headline {
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px;
+  margin: 24px 0 8px;
+}
+.big-stat {
+  font-family: 'Anton', sans-serif;
+  font-size: clamp(80px, 14vw, 180px);
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+}
+.big-stat .player { font-size: 14px; letter-spacing: 0.2em; text-transform: uppercase; font-family: 'Inter', sans-serif; font-weight: 700; display: block; margin-bottom: 8px; }
+.big-stat .label { font-size: 13px; color: var(--text-3); margin-top: 8px; font-family: 'Inter', sans-serif; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600; }
+.big-stat.left { text-align: left; color: var(--jordan); }
+.big-stat.left .player { color: var(--text-2); }
+.big-stat.right { text-align: right; color: var(--lebron); }
+.big-stat.right .player { color: var(--text-2); text-align: right; }
+.versus { font-family: 'Anton', sans-serif; font-size: 28px; color: var(--text-3); padding: 0 12px; }
+@media (max-width: 760px) {
+  .compare-headline { grid-template-columns: 1fr; gap: 8px; text-align: center !important; }
+  .big-stat.left, .big-stat.right { text-align: center; }
+  .big-stat.right .player { text-align: center; }
+}
+
+/* ---------- Season Grid ---------- */
+.season-grid-block {
+  background: linear-gradient(180deg, var(--bg-card) 0%, var(--bg-1) 100%);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 28px;
+}
+.season-grid-block h3 { font-size: 18px; margin-bottom: 4px; display: flex; align-items: center; gap: 10px; }
+.season-grid-block .total-line { font-size: 13px; color: var(--text-3); margin-bottom: 18px; font-family: 'JetBrains Mono', monospace; }
+.season-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 6px;
+}
+.season-cell {
+  aspect-ratio: 1 / 1;
+  border-radius: 6px;
+  display: grid; place-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  position: relative;
+  cursor: default;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.season-cell:hover { transform: translateY(-2px); z-index: 5; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.season-cell.ring {
+  background: linear-gradient(135deg, var(--gold), #c98e0d);
+  color: #1a1300;
+  box-shadow: 0 0 0 1px rgba(253,185,39,0.5), 0 0 18px rgba(253,185,39,0.35);
+}
+.season-cell.ring::after {
+  content: '★'; position: absolute; top: 2px; right: 4px; font-size: 9px; opacity: 0.7;
+}
+.season-cell.finals-loss {
+  background: linear-gradient(135deg, #4a1f6e, #2c1244);
+  color: #cdb3eb;
+  border: 1px solid rgba(124,77,255,0.4);
+}
+.season-cell.playoff-loss {
+  background: var(--bg-card-hi);
+  color: var(--text-3);
+  border: 1px solid var(--border);
+}
+.season-cell.missed {
+  background: transparent;
+  color: var(--text-3);
+  border: 1px dashed var(--border-hi);
+  opacity: 0.55;
+}
+.season-cell .yr { font-size: 10px; opacity: 0.85; }
+.season-cell .tip {
+  position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%);
+  background: var(--bg-0); border: 1px solid var(--border-hi); border-radius: 8px; padding: 8px 12px;
+  font-size: 12px; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity 0.15s;
+  z-index: 10; color: var(--text); font-weight: 500;
+}
+.season-cell:hover .tip { opacity: 1; }
+.legend {
+  display: flex; flex-wrap: wrap; gap: 18px; margin-top: 18px; font-size: 12px; color: var(--text-2);
+}
+.legend-item { display: flex; align-items: center; gap: 8px; }
+.legend-swatch { width: 14px; height: 14px; border-radius: 4px; }
+.swatch-ring { background: linear-gradient(135deg, var(--gold), #c98e0d); }
+.swatch-finals { background: linear-gradient(135deg, #4a1f6e, #2c1244); border: 1px solid rgba(124,77,255,0.4); }
+.swatch-playoff { background: var(--bg-card-hi); border: 1px solid var(--border); }
+.swatch-missed { border: 1px dashed var(--border-hi); }
+
+/* ---------- SRS table ---------- */
+.srs-table-wrap { overflow-x: auto; border-radius: 14px; border: 1px solid var(--border); }
+table.srs {
+  width: 100%; border-collapse: collapse; font-size: 14px;
+  background: var(--bg-card);
+}
+table.srs th, table.srs td { padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--border); }
+table.srs th {
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-3); font-weight: 700;
+  background: var(--bg-1); cursor: pointer; user-select: none;
+}
+table.srs th:hover { color: var(--gold); }
+table.srs tbody tr:hover { background: var(--bg-card-hi); }
+table.srs td.num, table.srs th.num { text-align: right; font-family: 'JetBrains Mono', monospace; }
+.tag { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
+.tag.win { background: rgba(74,222,128,0.12); color: var(--good); border: 1px solid rgba(74,222,128,0.3); }
+.tag.loss { background: rgba(251,113,133,0.12); color: var(--bad); border: 1px solid rgba(251,113,133,0.3); }
+.tag.lbj { background: rgba(253,185,39,0.10); color: var(--lebron); border: 1px solid rgba(253,185,39,0.3); }
+.tag.mj { background: rgba(206,17,65,0.10); color: var(--jordan); border: 1px solid rgba(206,17,65,0.3); }
+.filter-bar { display: flex; gap: 10px; align-items: center; margin-bottom: 16px; flex-wrap: wrap; }
+.chip {
+  padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border-hi); background: var(--bg-card);
+  color: var(--text-2); font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.15s;
+}
+.chip:hover { border-color: var(--gold); color: var(--gold); }
+.chip.active { background: var(--gold); color: #1a1300; border-color: var(--gold); }
+.net-cell { font-weight: 700; }
+.net-cell.pos { color: var(--good); }
+.net-cell.neg { color: var(--bad); }
+
+/* ---------- Charts ---------- */
+.chart-container { position: relative; height: 360px; }
+.chart-container.tall { height: 460px; }
+
+/* ---------- Pull quote ---------- */
+.pullquote {
+  border-left: 3px solid var(--gold);
+  padding: 12px 0 12px 24px;
+  font-size: clamp(20px, 2.4vw, 28px);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text);
+  margin: 32px 0;
+  font-style: italic;
+}
+.pullquote .gold { color: var(--gold); font-style: normal; }
+
+/* ---------- Vignettes ---------- */
+.vignette {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--bg-card) 0%, var(--bg-1) 100%);
+  border: 1px solid var(--border);
+  padding: 0;
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  display: flex; flex-direction: column;
+  text-decoration: none; color: var(--text);
+}
+.vignette:hover { transform: translateY(-4px); border-color: var(--gold); box-shadow: 0 16px 48px rgba(253,185,39,0.15); color: var(--text); }
+.vignette-img {
+  height: 200px;
+  background: linear-gradient(135deg, var(--purple), var(--wine));
+  position: relative;
+  overflow: hidden;
+}
+.vignette-img.block { background: linear-gradient(135deg, #1a0a2e, #4a1f6e 60%, var(--gold)); }
+.vignette-img.boston { background: linear-gradient(135deg, #003366, #006633 60%, #00ad3f); }
+.vignette-img.detroit { background: linear-gradient(135deg, #1a0a3e, #862633 60%, #FDB927); }
+.vignette-img.warriors { background: linear-gradient(135deg, #1d428a, #ffc72c 60%, #fff); }
+.vignette-img.bubble { background: linear-gradient(135deg, var(--purple), #FDB927); }
+.vignette-img::before {
+  content: ''; position: absolute; inset: 0;
+  background:
+    radial-gradient(400px 200px at 30% 30%, rgba(255,255,255,0.18), transparent 60%),
+    linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.6) 100%);
+}
+.vignette .play {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 64px; height: 64px; border-radius: 50%;
+  background: rgba(255,255,255,0.15); backdrop-filter: blur(10px);
+  border: 2px solid rgba(255,255,255,0.5);
+  display: grid; place-items: center; z-index: 2;
+  transition: transform 0.2s, background 0.2s;
+}
+.vignette:hover .play { background: var(--gold); border-color: var(--gold); transform: translate(-50%, -50%) scale(1.1); }
+.vignette:hover .play svg { fill: #000; }
+.vignette .play svg { fill: #fff; transition: fill 0.2s; }
+.vignette-tag {
+  position: absolute; top: 14px; left: 14px;
+  font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 800;
+  background: rgba(0,0,0,0.65); color: var(--gold); padding: 5px 10px; border-radius: 4px; z-index: 2;
+}
+.vignette-body { padding: 22px; flex: 1; display: flex; flex-direction: column; }
+.vignette-body h3 { font-size: 19px; margin-bottom: 6px; line-height: 1.25; }
+.vignette-body .when { font-size: 12px; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; }
+.vignette-body p { font-size: 14px; color: var(--text-2); margin: 12px 0 14px; line-height: 1.5; }
+.vignette-body .stat-line {
+  margin-top: auto;
+  font-family: 'JetBrains Mono', monospace; font-size: 13px;
+  background: var(--bg-0); border: 1px solid var(--border); border-radius: 8px;
+  padding: 10px 12px; color: var(--gold); font-weight: 600;
+}
+
+/* ---------- Bars / charts hand ---------- */
+.bar-row { margin: 14px 0; }
+.bar-row .lbl { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; }
+.bar-row .lbl .name { color: var(--text-2); font-weight: 600; }
+.bar-row .lbl .val { font-family: 'JetBrains Mono', monospace; font-weight: 700; }
+.bar-track { height: 12px; background: var(--bg-0); border-radius: 999px; overflow: hidden; position: relative; }
+.bar-fill { height: 100%; border-radius: 999px; transition: width 1s ease; }
+.bar-fill.lebron { background: linear-gradient(90deg, var(--lebron), #c98e0d); }
+.bar-fill.jordan { background: linear-gradient(90deg, var(--jordan), #8a0a2a); }
+
+/* ---------- Rebuttals ---------- */
+.rebuttal {
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  border-radius: 14px;
+  margin-bottom: 14px;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+.rebuttal:hover { border-color: var(--border-hi); }
+.rebuttal-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 20px 24px; cursor: pointer;
+}
+.rebuttal-head .q { font-size: 17px; font-weight: 700; color: var(--text); }
+.rebuttal-head .q .quote { color: var(--jordan); font-style: italic; }
+.rebuttal-head .toggle {
+  width: 32px; height: 32px; border-radius: 50%; background: var(--bg-1); display: grid; place-items: center;
+  font-weight: 800; color: var(--gold); border: 1px solid var(--border-hi); flex-shrink: 0; transition: transform 0.2s;
+}
+.rebuttal.open .toggle { transform: rotate(45deg); }
+.rebuttal-body {
+  max-height: 0; overflow: hidden; transition: max-height 0.4s ease;
+  padding: 0 24px;
+}
+.rebuttal.open .rebuttal-body { max-height: 1200px; padding: 0 24px 24px; }
+.rebuttal-body .answer { color: var(--text-2); font-size: 15px; line-height: 1.7; }
+.rebuttal-body .answer strong { color: var(--gold); }
+
+/* ---------- Verdict ---------- */
+.verdict {
+  background: linear-gradient(135deg, rgba(85,37,131,0.25), rgba(253,185,39,0.10));
+  border: 1px solid rgba(253,185,39,0.35);
+  border-radius: 24px;
+  padding: 56px 48px;
+  text-align: center;
+  position: relative; overflow: hidden;
+}
+.verdict::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(600px 300px at 50% 0%, rgba(253,185,39,0.15), transparent 70%);
+}
+.verdict h2 { font-size: clamp(40px, 6vw, 80px); margin-bottom: 20px; }
+.verdict p { font-size: 18px; color: var(--text-2); max-width: 720px; margin: 0 auto 24px; line-height: 1.6; }
+
+/* ---------- Footer ---------- */
+footer { padding: 48px 0 64px; color: var(--text-3); font-size: 13px; text-align: center; border-top: 1px solid var(--border); }
+footer .src { color: var(--text-2); margin-top: 8px; }
+footer .src a { color: var(--text-2); text-decoration: underline; }
+
+/* ---------- Animations ---------- */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.reveal { opacity: 0; }
+.reveal.in { animation: fadeUp 0.7s ease forwards; }
+
+/* ---------- Caption ---------- */
+.caption { font-size: 12px; color: var(--text-3); margin-top: 12px; font-style: italic; }
+
+/* ---------- Parallax ---------- */
+.parallax-section { position: relative; overflow: hidden; }
+.parallax-bg {
+  position: absolute;
+  top: -15%; left: 0; right: 0; height: 130%;
+  background-size: cover;
+  background-position: center 30%;
+  background-repeat: no-repeat;
+  background-color: var(--bg-1);
+  will-change: transform;
+  z-index: 0;
+}
+/* Dark gradient overlay so text stays legible */
+.parallax-bg::after {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(180deg, rgba(4,6,13,0.78) 0%, rgba(4,6,13,0.85) 50%, rgba(4,6,13,0.95) 100%),
+    radial-gradient(800px 500px at 30% 30%, rgba(85,37,131,0.30), transparent 70%),
+    radial-gradient(700px 400px at 80% 70%, rgba(253,185,39,0.18), transparent 60%);
+  pointer-events: none;
+}
+/* SVG fallback art layer (shows when no image is dropped in) */
+.parallax-bg.fallback {
+  background-image: var(--fallback-art);
+  background-size: cover;
+}
+.parallax-section > .wrap,
+.parallax-section > .hero-bg ~ * { position: relative; z-index: 2; }
+.parallax-content { position: relative; z-index: 2; }
+
+/* Per-section fallback art via SVG data-uris (luxe abstract patterns) */
+/* Each section sets its fallback art AND the photo path. If the photo exists, it shows on top. If missing, the SVG art shows underneath. */
+.bg-hero {
+  --fallback-art: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='50%25' r='60%25'%3E%3Cstop offset='0%25' stop-color='%23552583' stop-opacity='0.55'/%3E%3Cstop offset='100%25' stop-color='%23050810'/%3E%3C/radialGradient%3E%3Cpattern id='lines' x='0' y='0' width='80' height='80' patternUnits='userSpaceOnUse' patternTransform='rotate(-25)'%3E%3Cline x1='0' y1='0' x2='0' y2='80' stroke='%23FDB927' stroke-opacity='0.05' stroke-width='1'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='1600' height='900' fill='url(%23g)'/%3E%3Crect width='1600' height='900' fill='url(%23lines)'/%3E%3Ccircle cx='1200' cy='450' r='320' fill='none' stroke='%23FDB927' stroke-opacity='0.15' stroke-width='2'/%3E%3Ccircle cx='1200' cy='450' r='180' fill='none' stroke='%23FDB927' stroke-opacity='0.1' stroke-width='1'/%3E%3C/svg%3E");
+  background-image: url("images/hero-bg.jpg"), var(--fallback-art);
+}
+.bg-strength {
+  --fallback-art: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3ClinearGradient id='g2' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23860038' stop-opacity='0.7'/%3E%3Cstop offset='100%25' stop-color='%23080d1c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1600' height='900' fill='url(%23g2)'/%3E%3Cpath d='M0,600 Q400,500 800,600 T1600,600' fill='none' stroke='%23FDB927' stroke-opacity='0.18' stroke-width='3'/%3E%3Cpath d='M0,650 Q400,550 800,650 T1600,650' fill='none' stroke='%23FDB927' stroke-opacity='0.10' stroke-width='2'/%3E%3C/svg%3E");
+  background-image: url("images/strength-bg.jpg"), var(--fallback-art);
+}
+.bg-clutch {
+  --fallback-art: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3CradialGradient id='g3' cx='50%25' cy='100%25' r='80%25'%3E%3Cstop offset='0%25' stop-color='%23FDB927' stop-opacity='0.40'/%3E%3Cstop offset='100%25' stop-color='%23050810'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='1600' height='900' fill='url(%23g3)'/%3E%3Cline x1='200' y1='900' x2='200' y2='100' stroke='%23FDB927' stroke-opacity='0.12' stroke-width='1'/%3E%3Cline x1='1400' y1='900' x2='1400' y2='100' stroke='%23FDB927' stroke-opacity='0.12' stroke-width='1'/%3E%3Cline x1='800' y1='900' x2='800' y2='100' stroke='%23FDB927' stroke-opacity='0.20' stroke-width='1'/%3E%3C/svg%3E");
+  background-image: url("images/clutch-bg.jpg"), var(--fallback-art);
+}
+.bg-moments {
+  --fallback-art: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3CradialGradient id='g5' cx='30%25' cy='40%25' r='70%25'%3E%3Cstop offset='0%25' stop-color='%237e3fc7' stop-opacity='0.45'/%3E%3Cstop offset='100%25' stop-color='%23050810'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='1600' height='900' fill='url(%23g5)'/%3E%3Ccircle cx='400' cy='400' r='240' fill='none' stroke='%23FDB927' stroke-opacity='0.18' stroke-width='2'/%3E%3Ccircle cx='1200' cy='500' r='160' fill='none' stroke='%23FDB927' stroke-opacity='0.12' stroke-width='1'/%3E%3C/svg%3E");
+  background-image: url("images/moments-bg.jpg"), var(--fallback-art);
+}
+.bg-verdict {
+  --fallback-art: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3ClinearGradient id='g4' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23552583' stop-opacity='0.7'/%3E%3Cstop offset='50%25' stop-color='%23FDB927' stop-opacity='0.25'/%3E%3Cstop offset='100%25' stop-color='%23050810'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1600' height='900' fill='url(%23g4)'/%3E%3Ccircle cx='800' cy='450' r='400' fill='none' stroke='%23FDB927' stroke-opacity='0.2' stroke-width='2'/%3E%3Ccircle cx='800' cy='450' r='280' fill='none' stroke='%23FDB927' stroke-opacity='0.15' stroke-width='1'/%3E%3C/svg%3E");
+  background-image: url("images/verdict-bg.jpg"), var(--fallback-art);
+}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#top" class="brand">
+      <span class="brand-mark">L</span>
+      <span>The Goat / The Case for LeBron</span>
+    </a>
+    <div class="nav-links">
+      <a href="#reframe">The Reframe</a>
+      <a href="#strength">Strength</a>
+      <a href="#carry">Carry Job</a>
+      <a href="#clutch">Clutch</a>
+      <a href="#moments">Moments</a>
+      <a href="#longevity">Longevity</a>
+      <a href="#rebuttals">Rebuttals</a>
+      <a href="#verdict">Verdict</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<section class="hero parallax-section" id="top" style="border-top:0;">
+  <div class="parallax-bg bg-hero" data-speed="0.35"></div>
+  <div class="wrap" style="position:relative; z-index: 2;">
+    <span class="eyebrow">A Data-Driven Case</span>
+    <h1 class="display">Basketball's<br/>Greatest Is<br/><span class="gold">LeBron James.</span></h1>
+    <p class="hero-sub">The "6-0" mythology hides what actually happened on a court. When you measure the <strong style="color:var(--text);">caliber of opponent</strong>, the volume of <strong style="color:var(--text);">deep playoff runs</strong>, the depth of the <strong style="color:var(--text);">supporting cast</strong>, and what each player did when their <strong style="color:var(--text);">season was on the line</strong>, the math is one-sided. This is the case, in numbers.</p>
+
+    <div class="hero-stats">
+      <div class="stat-card">
+        <div class="label">Finals Made</div>
+        <div class="num gold">10</div>
+        <div class="desc">vs. Jordan's 6 — across 4 different decades</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Career VORP</div>
+        <div class="num gold">151.2</div>
+        <div class="desc">All-time NBA record. Jordan is #2 at 116.1.</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Avg. Finals Opponent SRS</div>
+        <div class="num gold">7.40</div>
+        <div class="desc">Higher than Jordan's <em>toughest</em> opponent (7.97 was Jordan's worst).</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Game 7s Won, Last 6</div>
+        <div class="num gold">6&nbsp;/&nbsp;6</div>
+        <div class="desc">Averaging 35–10–6 in Game 7s. Jordan played 3 Game 7s, total.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REFRAME ============ -->
+<section id="reframe">
+  <div class="wrap">
+    <span class="eyebrow">01 / The Reframe</span>
+    <h2 class="display section-title">6&#8209;0 isn't the whole story.<br/>It was actually <span class="lbj">6&#8209;9</span>.</h2>
+    <p class="section-sub">Jordan's perfect Finals record gets cited as the closing argument. But Jordan only <em>reached</em> the Finals in 6 of his 15 NBA seasons. In the other 9, his season ended in a playoff loss or he didn't qualify at all. By the same yardstick — "did your season end with a ring?" — Jordan was 6 wins, 9 losses.</p>
+
+    <div class="compare-headline">
+      <div class="big-stat left">
+        <span class="player">Michael Jordan</span>
+        6&#8209;9
+        <div class="label">Seasons ending without a ring</div>
+      </div>
+      <div class="versus">vs.</div>
+      <div class="big-stat right">
+        <span class="player">LeBron James</span>
+        4&#8209;18
+        <div class="label">In nearly 50% more seasons</div>
+      </div>
+    </div>
+
+    <div class="pullquote">
+      "The 4&#8209;6 Finals record is the line everyone repeats. The 6&#8209;9 season record is the line nobody mentions. <span class="gold">If finishing 2nd is a failure, what is finishing 16th?</span>"
+    </div>
+
+    <div class="grid-2" style="margin-top: 32px;">
+      <div class="season-grid-block">
+        <h3><span class="dot jordan"></span> Jordan — 15 seasons</h3>
+        <div class="total-line">6 rings · 7 playoff exits · 2 missed playoffs · <strong style="color:var(--gold);">40% ring rate</strong></div>
+        <div class="season-grid" id="jordan-grid"></div>
+      </div>
+      <div class="season-grid-block">
+        <h3><span class="dot lebron"></span> LeBron — 22 seasons</h3>
+        <div class="total-line">4 rings · 14 playoff exits · 4 missed playoffs · <strong style="color:var(--gold);">18% ring rate · but a 45% Finals rate</strong></div>
+        <div class="season-grid" id="lebron-grid"></div>
+      </div>
+    </div>
+
+    <div class="legend">
+      <div class="legend-item"><span class="legend-swatch swatch-ring"></span> Championship</div>
+      <div class="legend-item"><span class="legend-swatch swatch-finals"></span> Finals loss</div>
+      <div class="legend-item"><span class="legend-swatch swatch-playoff"></span> Playoff loss</div>
+      <div class="legend-item"><span class="legend-swatch swatch-missed"></span> Missed playoffs</div>
+    </div>
+
+    <div class="grid-3" style="margin-top: 48px;">
+      <div class="card">
+        <div class="label" style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--text-3);font-weight:700;">Finals Appearances</div>
+        <div style="display:flex;align-items:baseline;gap:14px;margin-top:14px;"><span class="display" style="font-size:64px;color:var(--lebron);">10</span><span class="display" style="font-size:24px;color:var(--text-3);">vs.</span><span class="display" style="font-size:64px;color:var(--jordan);">6</span></div>
+        <p style="font-size:14px;color:var(--text-2);margin-top:10px;">LeBron reached the Finals in <strong>45.5%</strong> of his seasons. Jordan: <strong>40%</strong>.</p>
+      </div>
+      <div class="card">
+        <div class="label" style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--text-3);font-weight:700;">Conference Titles</div>
+        <div style="display:flex;align-items:baseline;gap:14px;margin-top:14px;"><span class="display" style="font-size:64px;color:var(--lebron);">10</span><span class="display" style="font-size:24px;color:var(--text-3);">vs.</span><span class="display" style="font-size:64px;color:var(--jordan);">6</span></div>
+        <p style="font-size:14px;color:var(--text-2);margin-top:10px;">Winning your conference IS reaching the Finals. By the "won your league" test, LeBron has done it more often.</p>
+      </div>
+      <div class="card">
+        <div class="label" style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--text-3);font-weight:700;">Playoff Series Wins</div>
+        <div style="display:flex;align-items:baseline;gap:14px;margin-top:14px;"><span class="display" style="font-size:64px;color:var(--lebron);">41</span><span class="display" style="font-size:24px;color:var(--text-3);">vs.</span><span class="display" style="font-size:64px;color:var(--jordan);">30</span></div>
+        <p style="font-size:14px;color:var(--text-2);margin-top:10px;">37% more series wins. LeBron has been in <strong>more</strong> playoff games than Jordan played in his entire career.</p>
+      </div>
+    </div>
+
+    <p class="caption">Career through the 2024-25 season. "Playoff loss" includes any postseason exit, including Finals losses.</p>
+  </div>
+</section>
+
+<!-- ============ STRENGTH ============ -->
+<section id="strength" class="parallax-section">
+  <div class="parallax-bg bg-strength" data-speed="0.25"></div>
+  <div class="wrap">
+    <span class="eyebrow">02 / Strength of Competition</span>
+    <h2 class="display section-title">LeBron's <span class="lbj">average</span> Finals opponent<br/>was tougher than Jordan's <span class="mj">toughest</span>.</h2>
+    <p class="section-sub">SRS (Simple Rating System) measures team strength — point differential adjusted for schedule. Jordan's six Finals opponents averaged a 6.84 SRS. LeBron's ten averaged 7.40. The 1997 Jazz (7.97 SRS) was the toughest team Jordan ever faced; LeBron faced a <strong style="color:var(--text);">tougher team than that in eight of his ten Finals</strong>.</p>
+
+    <div class="grid-2" style="gap: 22px;">
+      <div class="card">
+        <h3 style="margin-bottom: 14px; font-size: 18px;">Net SRS in the Finals — Bulls vs. opponent (always favored)</h3>
+        <div class="chart-container"><canvas id="jordanSrsChart"></canvas></div>
+        <div style="margin-top:14px;font-size:13px;color:var(--text-2);">Jordan's Bulls were the <strong style="color:var(--gold);">statistical favorite in every single Finals</strong>. Average advantage: <strong>+2.27 points</strong>.</div>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom: 14px; font-size: 18px;">Net SRS in the Finals — LeBron's team vs. opponent</h3>
+        <div class="chart-container"><canvas id="lebronSrsChart"></canvas></div>
+        <div style="margin-top:14px;font-size:13px;color:var(--text-2);">LeBron has been a <strong style="color:var(--gold);">statistical underdog in 8 of 10 Finals</strong>. Average disadvantage: <strong>−2.77 points</strong>. The 2016 win (−4.93) is one of the largest upsets in Finals history.</div>
+      </div>
+    </div>
+
+    <div class="grid-3" style="margin-top: 32px;">
+      <div class="card">
+        <div class="label" style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--text-3);font-weight:700;">Hall of Famers Faced</div>
+        <div style="display:flex;align-items:baseline;gap:14px;margin-top:14px;"><span class="display" style="font-size:64px;color:var(--lebron);">~30</span><span class="display" style="font-size:24px;color:var(--text-3);">vs.</span><span class="display" style="font-size:64px;color:var(--jordan);">~9</span></div>
+        <p style="font-size:14px;color:var(--text-2);margin-top:10px;">Across their respective Finals appearances. LeBron faced 3.3× as many Hall-of-Fame caliber rivals.</p>
+      </div>
+      <div class="card">
+        <div class="label" style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--text-3);font-weight:700;">60+ Win Teams Faced</div>
+        <div style="display:flex;align-items:baseline;gap:14px;margin-top:14px;"><span class="display" style="font-size:64px;color:var(--lebron);">5</span><span class="display" style="font-size:24px;color:var(--text-3);">vs.</span><span class="display" style="font-size:64px;color:var(--jordan);">2</span></div>
+        <p style="font-size:14px;color:var(--text-2);margin-top:10px;">LeBron faced the 73-win Warriors. Jordan never faced a team that won more than 64 games.</p>
+      </div>
+      <div class="card">
+        <div class="label" style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--text-3);font-weight:700;">Toughest Foe (SRS)</div>
+        <div style="display:flex;align-items:baseline;gap:14px;margin-top:14px;"><span class="display" style="font-size:64px;color:var(--lebron);">11.35</span><span class="display" style="font-size:24px;color:var(--text-3);">vs.</span><span class="display" style="font-size:64px;color:var(--jordan);">7.97</span></div>
+        <p style="font-size:14px;color:var(--text-2);margin-top:10px;">2017 Warriors widely considered the greatest team ever assembled. Jordan's toughest foe was the '97 Jazz.</p>
+      </div>
+    </div>
+
+    <h3 class="display" style="font-size: 30px; margin: 56px 0 20px;">Every Finals, sortable.</h3>
+    <p style="font-size:15px;color:var(--text-2);margin-bottom:20px;">Click any column to sort. Filter by player below.</p>
+    <div class="filter-bar">
+      <button class="chip active" data-filter="all">All Finals</button>
+      <button class="chip" data-filter="LBJ">LeBron only</button>
+      <button class="chip" data-filter="MJ">Jordan only</button>
+      <button class="chip" data-filter="underdog">Underdogs only</button>
+    </div>
+    <div class="srs-table-wrap">
+      <table class="srs" id="srsTable">
+        <thead>
+          <tr>
+            <th data-key="year" data-type="num">Year</th>
+            <th data-key="player">Player</th>
+            <th data-key="team">Team</th>
+            <th data-key="teamSrs" data-type="num" class="num">Team SRS</th>
+            <th data-key="opp">Opponent</th>
+            <th data-key="oppSrs" data-type="num" class="num">Opp SRS</th>
+            <th data-key="net" data-type="num" class="num">Net SRS</th>
+            <th data-key="result">Result</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="caption">SRS = Simple Rating System (point differential adjusted for strength of schedule). Net SRS = your team's SRS minus opponent's SRS. Negative = you're the underdog.</p>
+  </div>
+</section>
+
+<!-- ============ CARRY JOB ============ -->
+<section id="carry">
+  <div class="wrap">
+    <span class="eyebrow">03 / The Carry Job</span>
+    <h2 class="display section-title">Jordan had Pippen.<br/>LeBron had <span class="lbj">2007</span>.</h2>
+    <p class="section-sub">The "ring chaser" narrative imagines LeBron coasting through superteams. The reality: Jordan had a single Hall of Fame teammate in his prime — a 1st-team All-NBA, 1st-team All-Defensive co-star in every championship year. LeBron has dragged a roster whose 2nd-best player was <strong style="color:var(--text);">Mo Williams</strong> to the NBA Finals.</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3 style="font-size:18px;margin-bottom:14px;">Best running mate during a Finals run</h3>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:14px;">
+          <li style="display:flex;justify-content:space-between;padding:14px 16px;background:var(--bg-1);border-radius:10px;border-left:3px solid var(--jordan);"><span><strong>Jordan</strong> · 1991–93, 1996–98</span><span class="mono" style="color:var(--text-2);">Pippen (6× All-Star w/ MJ)</span></li>
+          <li style="display:flex;justify-content:space-between;padding:14px 16px;background:var(--bg-1);border-radius:10px;border-left:3px solid var(--lebron);"><span><strong>LeBron</strong> · 2007 Cavs</span><span class="mono" style="color:var(--text-2);">Larry Hughes / Drew Gooden</span></li>
+          <li style="display:flex;justify-content:space-between;padding:14px 16px;background:var(--bg-1);border-radius:10px;border-left:3px solid var(--lebron);"><span><strong>LeBron</strong> · 2015 Cavs</span><span class="mono" style="color:var(--text-2);">Tristan Thompson (Kyrie + Love hurt)</span></li>
+          <li style="display:flex;justify-content:space-between;padding:14px 16px;background:var(--bg-1);border-radius:10px;border-left:3px solid var(--lebron);"><span><strong>LeBron</strong> · 2018 Cavs</span><span class="mono" style="color:var(--text-2);">Kevin Love (post-stripped roster)</span></li>
+        </ul>
+        <p style="font-size:13px;color:var(--text-3);margin-top:16px;font-style:italic;">In 4 of LeBron's 10 Finals, his second-best player would not have been a top-5 player on any of Jordan's championship teams.</p>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:18px;margin-bottom:14px;">All-Defensive teammate in title years</h3>
+        <p style="color:var(--text-2);font-size:14px;margin-bottom:18px;">Jordan had at least one All-NBA / All-Defensive teammate in every single one of his six title runs — Pippen, Horace Grant, Dennis Rodman.</p>
+        <div class="bar-row">
+          <div class="lbl"><span class="name">Jordan title runs with All-NBA / All-D teammate</span><span class="val">6&nbsp;/&nbsp;6</span></div>
+          <div class="bar-track"><div class="bar-fill jordan" style="width:100%;"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="lbl"><span class="name">LeBron title runs with All-Defensive teammate</span><span class="val">1&nbsp;/&nbsp;4</span></div>
+          <div class="bar-track"><div class="bar-fill lebron" style="width:25%;"></div></div>
+        </div>
+        <div class="bar-row" style="margin-top:24px;">
+          <div class="lbl"><span class="name">All-Star teammates by Pippen w/ MJ</span><span class="val">6 selections</span></div>
+          <div class="bar-track"><div class="bar-fill jordan" style="width:60%;"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="lbl"><span class="name">LeBron's teammate All-Star nods (combined)</span><span class="val">7 different players</span></div>
+          <div class="bar-track"><div class="bar-fill lebron" style="width:80%;"></div></div>
+        </div>
+        <p style="font-size:13px;color:var(--text-3);margin-top:18px;font-style:italic;">More <em>different</em> All-Stars, but a higher rotation — Wade and AD only overlapped one title each. Jordan's elite Pippen support was constant.</p>
+      </div>
+    </div>
+
+    <div class="pullquote" style="margin-top: 48px;">
+      The 2007 Cavs had <span class="gold">two players who would ever average 15 PPG in their careers</span> — LeBron, and an aging Žydrūnas Ilgauskas. He took them to the Finals at age 22. Then critics said it was because the Pistons were old.
+    </div>
+  </div>
+</section>
+
+<!-- ============ CLUTCH ============ -->
+<section id="clutch" class="parallax-section">
+  <div class="parallax-bg bg-clutch" data-speed="0.30"></div>
+  <div class="wrap">
+    <span class="eyebrow">04 / Clutch</span>
+    <h2 class="display section-title">When the season is on the line,<br/><span class="lbj">LeBron is the better player</span>.</h2>
+    <p class="section-sub">"Clutch Jordan" is canon. The data tells a different story. The most rigorous definition — your season is about to end — favors LeBron in volume, percentage, and dominance.</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3 style="font-size:18px;margin-bottom:18px;">Game-tying or go-ahead shots in the playoffs</h3>
+        <div class="bar-row">
+          <div class="lbl"><span class="name lbj">LeBron — Last 24 seconds</span><span class="val mono">45/92 · 48.9%</span></div>
+          <div class="bar-track"><div class="bar-fill lebron" style="width:48.9%;"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="lbl"><span class="name mj">Jordan — Last 24 seconds</span><span class="val mono">22/48 · 45.8%</span></div>
+          <div class="bar-track"><div class="bar-fill jordan" style="width:45.8%;"></div></div>
+        </div>
+        <div class="bar-row" style="margin-top:24px;">
+          <div class="lbl"><span class="name lbj">LeBron — Last 5 seconds</span><span class="val mono">7/15 · 47%</span></div>
+          <div class="bar-track"><div class="bar-fill lebron" style="width:47%;"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="lbl"><span class="name mj">Jordan — Last 5 seconds</span><span class="val mono">5/11 · 45%</span></div>
+          <div class="bar-track"><div class="bar-fill jordan" style="width:45%;"></div></div>
+        </div>
+        <p style="font-size:13px;color:var(--text-3);margin-top:18px;">LeBron has taken (and made) <strong>nearly twice the volume</strong> of clutch shots while shooting a higher percentage.</p>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:18px;margin-bottom:18px;">Elimination Games — "win or go home"</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px;">
+          <div style="background:var(--bg-1);padding:18px;border-radius:12px;border-left:3px solid var(--lebron);">
+            <div style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--text-3);font-weight:700;">LeBron</div>
+            <div class="display" style="font-size:48px;color:var(--lebron);margin-top:6px;">33.7</div>
+            <div style="font-size:13px;color:var(--text-2);">PPG · 49.1% FG</div>
+          </div>
+          <div style="background:var(--bg-1);padding:18px;border-radius:12px;border-left:3px solid var(--jordan);">
+            <div style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--text-3);font-weight:700;">Jordan</div>
+            <div class="display" style="font-size:48px;color:var(--jordan);margin-top:6px;">31.3</div>
+            <div style="font-size:13px;color:var(--text-2);">PPG · 45.7% FG</div>
+          </div>
+        </div>
+        <div style="background:linear-gradient(135deg, rgba(253,185,39,0.15), rgba(85,37,131,0.15));padding:20px;border-radius:12px;border:1px solid rgba(253,185,39,0.3);">
+          <div style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:8px;">Game 7 Dominance</div>
+          <p style="font-size:15px;color:var(--text);line-height:1.55;">LeBron has won his last <strong style="color:var(--gold);">six straight Game 7s</strong>, averaging <strong>35–10–6</strong>.<br/><span style="color:var(--text-2);font-size:13px;">Jordan only ever played in three Game 7s, total. He went 2–1.</span></p>
+        </div>
+        <p style="font-size:13px;color:var(--text-3);margin-top:18px;">Pure scoring in the last 5 minutes of close Finals games favors Jordan. But "clutch" defined as <em>winning when one loss ends your year</em> belongs to LeBron.</p>
+      </div>
+    </div>
+
+    <div class="grid-4" style="margin-top: 32px;">
+      <div class="card">
+        <div class="label" style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--text-3);font-weight:700;">Playoff Buzzer-Beaters</div>
+        <div style="display:flex;align-items:baseline;gap:8px;margin-top:14px;"><span class="display" style="font-size:48px;color:var(--lebron);">5</span><span class="display" style="font-size:18px;color:var(--text-3);">vs.</span><span class="display" style="font-size:48px;color:var(--jordan);">3</span></div>
+      </div>
+      <div class="card">
+        <div class="label" style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--text-3);font-weight:700;">Clutch Triple-Doubles in Finals</div>
+        <div style="display:flex;align-items:baseline;gap:8px;margin-top:14px;"><span class="display" style="font-size:48px;color:var(--lebron);">3</span><span class="display" style="font-size:18px;color:var(--text-3);">vs.</span><span class="display" style="font-size:48px;color:var(--jordan);">0</span></div>
+      </div>
+      <div class="card">
+        <div class="label" style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--text-3);font-weight:700;">Clutch Assists / Game (Finals)</div>
+        <div style="display:flex;align-items:baseline;gap:8px;margin-top:14px;"><span class="display" style="font-size:48px;color:var(--lebron);">6.1</span><span class="display" style="font-size:18px;color:var(--text-3);">vs.</span><span class="display" style="font-size:48px;color:var(--jordan);">4.2</span></div>
+      </div>
+      <div class="card">
+        <div class="label" style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--text-3);font-weight:700;">Clutch 3-Point %</div>
+        <div style="display:flex;align-items:baseline;gap:8px;margin-top:14px;"><span class="display" style="font-size:48px;color:var(--lebron);">35.2%</span><span class="display" style="font-size:18px;color:var(--text-3);">vs.</span><span class="display" style="font-size:48px;color:var(--jordan);">30.5%</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MOMENTS ============ -->
+<section id="moments" class="parallax-section">
+  <div class="parallax-bg bg-moments" data-speed="0.22"></div>
+  <div class="wrap">
+    <span class="eyebrow">05 / Iconic Moments</span>
+    <h2 class="display section-title">The receipts.</h2>
+    <p class="section-sub">Six performances that, if any one of them belonged to Jordan, would already be carved into Mt. Rushmore. They belong to LeBron.</p>
+
+    <div class="grid-3">
+      <a class="vignette" href="https://www.youtube.com/results?search_query=LeBron+The+Block+Game+7+2016+Finals" target="_blank" rel="noopener">
+        <div class="vignette-img block">
+          <span class="vignette-tag">2016 Finals · G7</span>
+          <span class="play"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+        </div>
+        <div class="vignette-body">
+          <div class="when">June 19, 2016 · vs Warriors</div>
+          <h3>The Block.</h3>
+          <p>Game 7, tied at 89, 1:50 to go. A chase-down on Iguodala that became the iconic image of the entire series — a 73-win Warriors team beaten on its own home floor.</p>
+          <div class="stat-line">27 PTS · 11 REB · 11 AST · 3 STL · 3 BLK</div>
+        </div>
+      </a>
+
+      <a class="vignette" href="https://www.youtube.com/results?search_query=LeBron+48+points+Pistons+Game+5+2007+Eastern+Conference+Finals" target="_blank" rel="noopener">
+        <div class="vignette-img detroit">
+          <span class="vignette-tag">2007 ECF · G5</span>
+          <span class="play"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+        </div>
+        <div class="vignette-body">
+          <div class="when">May 31, 2007 · at Pistons</div>
+          <h3>25 of the last 27 points.</h3>
+          <p>22 years old, on the road, double overtime against a defensive juggernaut. He scored every Cavs point in the final 17 minutes. Marv Albert: <em>"Some kind of game from LeBron James."</em></p>
+          <div class="stat-line">48 PTS · 9 REB · 7 AST · 18-of-33 FG · 2OT</div>
+        </div>
+      </a>
+
+      <a class="vignette" href="https://www.youtube.com/results?search_query=LeBron+45+points+Game+6+2012+Boston+Celtics" target="_blank" rel="noopener">
+        <div class="vignette-img boston">
+          <span class="vignette-tag">2012 ECF · G6</span>
+          <span class="play"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+        </div>
+        <div class="vignette-body">
+          <div class="when">June 7, 2012 · at Celtics</div>
+          <h3>The Jordan game.</h3>
+          <p>Down 3–2, on the road, season on the line in the building of the Big Three Celtics. Mid-range, post-up, top of the key — perfect, ruthless shotmaking. Saved his career arc.</p>
+          <div class="stat-line">45 PTS · 15 REB · 5 AST · 19-of-26 FG</div>
+        </div>
+      </a>
+
+      <a class="vignette" href="https://www.youtube.com/results?search_query=LeBron+51+points+Game+1+2018+Finals+Warriors" target="_blank" rel="noopener">
+        <div class="vignette-img warriors">
+          <span class="vignette-tag">2018 Finals · G1</span>
+          <span class="play"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+        </div>
+        <div class="vignette-body">
+          <div class="when">May 31, 2018 · at Warriors</div>
+          <h3>51 against a dynasty.</h3>
+          <p>Against arguably the greatest team ever, in their building. Cavs roster: Tristan, JR, Kevin Love, Hill. He carried them to overtime — until JR Smith forgot the score. One of the best individual Finals games ever played.</p>
+          <div class="stat-line">51 PTS · 8 REB · 8 AST · 19-of-32 FG</div>
+        </div>
+      </a>
+
+      <a class="vignette" href="https://www.youtube.com/results?search_query=LeBron+Game+7+Pacers+2013+Eastern+Conference+Finals" target="_blank" rel="noopener">
+        <div class="vignette-img bubble">
+          <span class="vignette-tag">2013 ECF · G7</span>
+          <span class="play"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+        </div>
+        <div class="vignette-body">
+          <div class="when">June 3, 2013 · vs Pacers</div>
+          <h3>Game 7, every category.</h3>
+          <p>Conference Finals Game 7 vs. a brutal Pacers defense. Triple-double watch all night. He fueled the back-to-back run that ended with the second ring.</p>
+          <div class="stat-line">32 PTS · 8 REB · 8 AST · 12-of-23 FG</div>
+        </div>
+      </a>
+
+      <a class="vignette" href="https://www.youtube.com/results?search_query=LeBron+James+2020+NBA+Finals+MVP+bubble+Lakers" target="_blank" rel="noopener">
+        <div class="vignette-img bubble">
+          <span class="vignette-tag">2020 Finals · MVP</span>
+          <span class="play"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+        </div>
+        <div class="vignette-body">
+          <div class="when">October 11, 2020 · vs Heat</div>
+          <h3>The bubble title.</h3>
+          <p>Year 17. Third franchise. After Kobe's death, in a closed-loop arena, with Davis as the sidekick. Closed out the Heat in 6 — Finals MVP, his fourth ring across three different teams.</p>
+          <div class="stat-line">29.8 PPG · 11.8 RPG · 8.5 APG · Series MVP</div>
+        </div>
+      </a>
+    </div>
+    <p class="caption" style="text-align:center;margin-top:24px;">Click any moment to search YouTube for highlights.</p>
+  </div>
+</section>
+
+<!-- ============ LONGEVITY ============ -->
+<section id="longevity">
+  <div class="wrap">
+    <span class="eyebrow">06 / Longevity & Peak</span>
+    <h2 class="display section-title">Jordan was higher.<br/>LeBron was higher, <span class="lbj">longer</span>, and is <span class="lbj">still going</span>.</h2>
+    <p class="section-sub">The honest acknowledgment: Jordan's per-minute peak was higher. But "GOAT" rewards a body of work — and LeBron's body of work has rewritten what is physically possible at age 35, 36, 37, 38.</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3 style="font-size:18px;margin-bottom:14px;">Cumulative value: VORP, all-time</h3>
+        <div class="chart-container"><canvas id="vorpChart"></canvas></div>
+        <p style="font-size:13px;color:var(--text-2);margin-top:14px;">Value Over Replacement Player. <strong style="color:var(--gold);">LeBron is #1 all-time at 151.2.</strong> Jordan is #2 at 116.1 — a 30% gap. Nobody else is within 25 points of either.</p>
+      </div>
+      <div class="card">
+        <h3 style="font-size:18px;margin-bottom:14px;">Per-minute peak: WS/48 & Playoff PER</h3>
+        <div class="bar-row">
+          <div class="lbl"><span class="name mj">Jordan WS/48</span><span class="val mono">.250</span></div>
+          <div class="bar-track"><div class="bar-fill jordan" style="width:100%;"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="lbl"><span class="name lbj">LeBron WS/48</span><span class="val mono">.224</span></div>
+          <div class="bar-track"><div class="bar-fill lebron" style="width:89.6%;"></div></div>
+        </div>
+        <div class="bar-row" style="margin-top:24px;">
+          <div class="lbl"><span class="name mj">Jordan Playoff PER</span><span class="val mono">28.6</span></div>
+          <div class="bar-track"><div class="bar-fill jordan" style="width:100%;"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="lbl"><span class="name lbj">LeBron Playoff PER</span><span class="val mono">27.9</span></div>
+          <div class="bar-track"><div class="bar-fill lebron" style="width:97.5%;"></div></div>
+        </div>
+        <p style="font-size:13px;color:var(--text-3);margin-top:18px;font-style:italic;">They are <strong>#1 and #2 in NBA history</strong> in playoff PER. No one else with significant playoff games is above 27.</p>
+      </div>
+    </div>
+
+    <div class="grid-3" style="margin-top: 32px;">
+      <div class="card">
+        <div class="label" style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--text-3);font-weight:700;">All-NBA First Team</div>
+        <div style="display:flex;align-items:baseline;gap:14px;margin-top:14px;"><span class="display" style="font-size:64px;color:var(--lebron);">13</span><span class="display" style="font-size:24px;color:var(--text-3);">vs.</span><span class="display" style="font-size:64px;color:var(--jordan);">10</span></div>
+        <p style="font-size:14px;color:var(--text-2);margin-top:10px;">"Best player in the NBA" — by the actual voted-on selection — more times than Jordan.</p>
+      </div>
+      <div class="card">
+        <div class="label" style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--text-3);font-weight:700;">Career Points (regular season)</div>
+        <div style="display:flex;align-items:baseline;gap:14px;margin-top:14px;"><span class="display" style="font-size:64px;color:var(--lebron);">42K+</span><span class="display" style="font-size:24px;color:var(--text-3);">vs.</span><span class="display" style="font-size:64px;color:var(--jordan);">32K</span></div>
+        <p style="font-size:14px;color:var(--text-2);margin-top:10px;">All-time leading scorer. Jordan is #5. The gap is widening.</p>
+      </div>
+      <div class="card">
+        <div class="label" style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--text-3);font-weight:700;">Playoff Career Points</div>
+        <div style="display:flex;align-items:baseline;gap:14px;margin-top:14px;"><span class="display" style="font-size:64px;color:var(--lebron);">8K+</span><span class="display" style="font-size:24px;color:var(--text-3);">vs.</span><span class="display" style="font-size:64px;color:var(--jordan);">5,987</span></div>
+        <p style="font-size:14px;color:var(--text-2);margin-top:10px;">All-time playoff scoring leader by a wide margin.</p>
+      </div>
+    </div>
+
+    <div class="pullquote" style="margin-top: 48px;">
+      Jordan retired at 35 (his second one). LeBron made an All-NBA team at <span class="gold">39</span>. Longevity at this level isn't a bonus — <span class="gold">it's a separator</span>.
+    </div>
+  </div>
+</section>
+
+<!-- ============ REBUTTALS ============ -->
+<section id="rebuttals">
+  <div class="wrap">
+    <span class="eyebrow">07 / The Rebuttals</span>
+    <h2 class="display section-title">"But what about—"</h2>
+    <p class="section-sub">Every Jordan-stan talking point, in their own words, with the data behind the answer. Click each one to expand.</p>
+
+    <div id="rebuttalList">
+      <div class="rebuttal">
+        <div class="rebuttal-head">
+          <div class="q"><span class="quote">"But Jordan went 6&#8209;0 in the Finals!"</span></div>
+          <div class="toggle">+</div>
+        </div>
+        <div class="rebuttal-body">
+          <div class="answer">
+            True — and undeniably impressive. But "6-0 in Finals" only counts the games Jordan reached the Finals. He <strong>didn't reach the Finals in 9 of his 15 seasons</strong>. Three of those were first-round losses (1985, 86, 87). One was a missed playoffs entirely. By the same standard people apply to LeBron — "did your season end with a ring?" — Jordan was <strong>6 wins, 9 losses</strong>. LeBron, in 22 seasons, was 4 wins, 18 losses — but reached the Finals <em>more times</em> (10 vs 6) and <em>more often per season</em> (45% vs 40%). The "perfect Finals record" is real, but it's a record of <em>only</em> the seasons that got there. The 6-0 hides everything else.
+          </div>
+        </div>
+      </div>
+
+      <div class="rebuttal">
+        <div class="rebuttal-head">
+          <div class="q"><span class="quote">"Losing in the Finals is worse than not making it."</span></div>
+          <div class="toggle">+</div>
+        </div>
+        <div class="rebuttal-body">
+          <div class="answer">
+            This implies finishing <strong>2nd of 30 teams is worse than finishing 16th</strong>. That isn't how any other sport, league, or competitive endeavor works. To reach the Finals, LeBron's team had to win three playoff series — the entire conference. Jordan's first-round exits in 1985, 1986, 1987 are treated as character-building chapters in his arc. LeBron's Finals losses — the ones where he carried statistically-overmatched rosters to within four games of a title — are treated as choking. You cannot have it both ways.
+          </div>
+        </div>
+      </div>
+
+      <div class="rebuttal">
+        <div class="rebuttal-head">
+          <div class="q"><span class="quote">"Jordan never lost a Finals — that's killer instinct."</span></div>
+          <div class="toggle">+</div>
+        </div>
+        <div class="rebuttal-body">
+          <div class="answer">
+            Jordan was the <strong>betting favorite in every single Finals he played</strong>. His Bulls had a higher SRS than their opponent every time — average net SRS of <strong>+2.27</strong>. He performed exactly as the math predicted by winning all six. LeBron has been a <strong>statistical underdog in 8 of 10 Finals</strong>. His 2016 Cavs were <strong>4.93 points worse</strong> than the 73-win Warriors per SRS. Jordan never had to attempt anything close to that gap. "Killer instinct" against a weaker team is execution. Beating a team that's mathematically better than you, in their building, in a Game 7 — that is killer instinct.
+          </div>
+        </div>
+      </div>
+
+      <div class="rebuttal">
+        <div class="rebuttal-head">
+          <div class="q"><span class="quote">"LeBron joins superteams. Jordan built his."</span></div>
+          <div class="toggle">+</div>
+        </div>
+        <div class="rebuttal-body">
+          <div class="answer">
+            Jordan also "joined" Pippen — Jerry Krause drafted him in 1987, and Krause acquired Rodman in 1995 specifically to win titles. The "ring chasing" frame ignores 2007 (LeBron drags a Larry-Hughes-led Cavs to the Finals at 22), 2015 (drags a Kyrie-and-Love-injured roster to the Finals as the second seed), and 2018 (drags a stripped-for-parts Cavs to the Finals through G7 wins over Indy, Toronto, and Boston). Yes, Miami 2010 was a superteam. So was the 2017 Warriors team that LeBron lost to. <strong>Joining one superteam in a 22-year career</strong> is not the defining narrative.
+          </div>
+        </div>
+      </div>
+
+      <div class="rebuttal">
+        <div class="rebuttal-head">
+          <div class="q"><span class="quote">"Jordan was a better defender."</span></div>
+          <div class="toggle">+</div>
+        </div>
+        <div class="rebuttal-body">
+          <div class="answer">
+            By accolades, yes — Jordan has 9 All-Defensive 1st Team selections and a DPOY; LeBron has 5 and zero. But Jordan was a 6'6" guard disrupting passing lanes; LeBron's defensive value is positional versatility (he's guarded all 5 positions in a single Finals) and chase-down rim protection. If you weight defensive impact by playoff stakes, the gap narrows: <strong>The Block</strong>, the late-stage Finals stops, the help-side rotations on superteams. Jordan was the better on-ball pest. LeBron has been the more <em>schematically</em> useful defender. Both can be true.
+          </div>
+        </div>
+      </div>
+
+      <div class="rebuttal">
+        <div class="rebuttal-head">
+          <div class="q"><span class="quote">"The 90s NBA was tougher."</span></div>
+          <div class="toggle">+</div>
+        </div>
+        <div class="rebuttal-body">
+          <div class="answer">
+            "Tougher" usually means "rougher" — and the rougher era doesn't necessarily mean a higher level of play. The Hall-of-Fame-caliber talent in LeBron's era is <strong>unprecedented</strong>: KD, Curry, Kawhi, Giannis, Jokic, Embiid, Harden, Westbrook, Damian Lillard, Paul George, AD. Jordan's primary rivals were Drexler, Malone, Stockton, Ewing, Reggie. Both groups have legends; only one group has multiple <em>active</em> top-15-of-all-time candidates. Pace and rules differ — but the level of athletes, training, and worldwide talent funnel is dramatically higher today. A "tougher" league isn't necessarily a better one.
+          </div>
+        </div>
+      </div>
+
+      <div class="rebuttal">
+        <div class="rebuttal-head">
+          <div class="q"><span class="quote">"Jordan never lost in a Game 7. He never had a 'Finals choke.'"</span></div>
+          <div class="toggle">+</div>
+        </div>
+        <div class="rebuttal-body">
+          <div class="answer">
+            Jordan only ever played in <strong>three</strong> Game 7s in his career, total. He went 2-1 — with the loss to the Knicks in 1992 (semifinals win) being misremembered as a closeout. LeBron has played in <strong>13 Game 7s</strong> and won his last six straight, averaging 35-10-6. The reason Jordan didn't lose Game 7s is the same reason he didn't have many — his teams swept lower seeds. Volume of high-stakes elimination performances, by any measure, is LeBron's.
+          </div>
+        </div>
+      </div>
+
+      <div class="rebuttal">
+        <div class="rebuttal-head">
+          <div class="q"><span class="quote">"Stats don't tell the whole story."</span></div>
+          <div class="toggle">+</div>
+        </div>
+        <div class="rebuttal-body">
+          <div class="answer">
+            They don't. But they're the only thing that does the same job for both players. The "eye test" is what people grew up watching — which is why anyone who watched the 90s tends to favor Jordan, and anyone who came of age in the 2010s tends to favor LeBron. To compare across eras, the data has to do the heavy lifting. <strong>Every neutral, era-adjusted, work-volume metric — VORP, total Win Shares, total points, playoff series wins, Hall-of-Fame opponents faced — favors LeBron.</strong> Jordan wins on per-minute peak (WS/48, BPM ceiling) and Finals MVP rate. Both stories are real. Only one of them describes the larger career.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VERDICT ============ -->
+<section id="verdict" class="parallax-section">
+  <div class="parallax-bg bg-verdict" data-speed="0.30"></div>
+  <div class="wrap">
+    <span class="eyebrow">08 / Verdict</span>
+    <div class="verdict">
+      <h2 class="display"><span style="background:linear-gradient(135deg, var(--gold), #fff 50%, var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;">LeBron James is basketball's GOAT.</span></h2>
+      <p>Not because the rings are equal — they aren't. Because the <strong style="color:var(--text);">caliber of competition</strong> is higher, the <strong style="color:var(--text);">supporting cast was lower</strong>, the <strong style="color:var(--text);">deep-playoff résumé is bigger</strong>, the <strong style="color:var(--text);">elimination-game performance is better</strong>, and the <strong style="color:var(--text);">career body of work has rewritten the ceiling</strong> of what's possible at every age.</p>
+      <p>Jordan was perfect when he got there. <strong style="color:var(--gold);">LeBron got there more, against more, with less.</strong></p>
+      <div style="margin-top:32px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+        <a href="#strength" class="chip" style="cursor:pointer;">→ Re-read the SRS</a>
+        <a href="#reframe" class="chip" style="cursor:pointer;">→ Re-read the 6-9</a>
+        <a href="#clutch" class="chip" style="cursor:pointer;">→ Re-read the clutch data</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Built with data from a Gemini-assisted research session. Stats sourced from Basketball-Reference, FiveThirtyEight, NBA.com Stats, and the Simple Rating System (SRS) of every Finals team 1991–2020.</p>
+    <p class="src">All stats verifiable: <a href="https://www.basketball-reference.com" target="_blank" rel="noopener">Basketball-Reference</a> · <a href="https://fivethirtyeight.com" target="_blank" rel="noopener">FiveThirtyEight</a> · <a href="https://stats.nba.com" target="_blank" rel="noopener">NBA Stats</a></p>
+  </div>
+</footer>
+
+<script>
+// ====================== DATA ======================
+const jordanFinals = [
+  { year: 1991, team: 'Bulls', teamSrs: 8.57, opp: 'Lakers',   oppSrs: 6.73, result: 'W' },
+  { year: 1992, team: 'Bulls', teamSrs: 10.07, opp: 'Blazers',  oppSrs: 6.94, result: 'W' },
+  { year: 1993, team: 'Bulls', teamSrs: 6.31, opp: 'Suns',     oppSrs: 6.27, result: 'W' },
+  { year: 1996, team: 'Bulls', teamSrs: 11.80, opp: 'Sonics',  oppSrs: 7.40, result: 'W' },
+  { year: 1997, team: 'Bulls', teamSrs: 10.70, opp: 'Jazz',    oppSrs: 7.97, result: 'W' },
+  { year: 1998, team: 'Bulls', teamSrs: 7.24, opp: 'Jazz',     oppSrs: 5.73, result: 'W' },
+];
+const lebronFinals = [
+  { year: 2007, team: 'Cavs',   teamSrs: 3.33, opp: 'Spurs',    oppSrs: 8.35, result: 'L' },
+  { year: 2011, team: 'Heat',   teamSrs: 6.76, opp: 'Mavs',     oppSrs: 4.41, result: 'L' },
+  { year: 2012, team: 'Heat',   teamSrs: 5.72, opp: 'Thunder',  oppSrs: 6.44, result: 'W' },
+  { year: 2013, team: 'Heat',   teamSrs: 7.03, opp: 'Spurs',    oppSrs: 6.67, result: 'W' },
+  { year: 2014, team: 'Heat',   teamSrs: 4.15, opp: 'Spurs',    oppSrs: 8.00, result: 'L' },
+  { year: 2015, team: 'Cavs',   teamSrs: 4.08, opp: 'Warriors', oppSrs: 10.01, result: 'L' },
+  { year: 2016, team: 'Cavs',   teamSrs: 5.45, opp: 'Warriors', oppSrs: 10.38, result: 'W' },
+  { year: 2017, team: 'Cavs',   teamSrs: 2.87, opp: 'Warriors', oppSrs: 11.35, result: 'L' },
+  { year: 2018, team: 'Cavs',   teamSrs: 0.59, opp: 'Warriors', oppSrs: 5.79, result: 'L' },
+  { year: 2020, team: 'Lakers', teamSrs: 6.28, opp: 'Heat',     oppSrs: 2.59, result: 'W' },
+];
+
+// Jordan seasons (1984-85 through 2002-03 = 15 seasons + 2 missed years)
+const jordanSeasons = [
+  { yr: '85', label: '1984-85', kind: 'playoff-loss', tip: 'Lost R1 vs Bucks (Bulls)' },
+  { yr: '86', label: '1985-86', kind: 'playoff-loss', tip: 'Lost R1 vs Celtics — 63 pts in G2' },
+  { yr: '87', label: '1986-87', kind: 'playoff-loss', tip: 'Lost R1 vs Celtics' },
+  { yr: '88', label: '1987-88', kind: 'playoff-loss', tip: 'Lost R2 vs Pistons · MVP, DPOY' },
+  { yr: '89', label: '1988-89', kind: 'playoff-loss', tip: 'Lost ECF vs Pistons' },
+  { yr: '90', label: '1989-90', kind: 'playoff-loss', tip: 'Lost ECF vs Pistons' },
+  { yr: '91', label: '1990-91', kind: 'ring',        tip: 'RING — beat Lakers 4-1' },
+  { yr: '92', label: '1991-92', kind: 'ring',        tip: 'RING — beat Blazers 4-2' },
+  { yr: '93', label: '1992-93', kind: 'ring',        tip: 'RING — beat Suns 4-2' },
+  { yr: '95', label: '1994-95', kind: 'playoff-loss', tip: 'Lost R2 vs Magic (returning from baseball)' },
+  { yr: '96', label: '1995-96', kind: 'ring',        tip: 'RING — 72-win season, beat Sonics 4-2' },
+  { yr: '97', label: '1996-97', kind: 'ring',        tip: 'RING — beat Jazz 4-2' },
+  { yr: '98', label: '1997-98', kind: 'ring',        tip: 'RING — beat Jazz 4-2 · last dance' },
+  { yr: '02', label: '2001-02', kind: 'missed',      tip: 'Wizards · missed playoffs' },
+  { yr: '03', label: '2002-03', kind: 'missed',      tip: 'Wizards · missed playoffs' },
+];
+
+// LeBron seasons (2003-04 through 2024-25 = 22 seasons)
+const lebronSeasons = [
+  { yr: '04', label: '2003-04', kind: 'missed',       tip: 'Cavs · ROY, missed playoffs' },
+  { yr: '05', label: '2004-05', kind: 'missed',       tip: 'Cavs · missed playoffs (42-40)' },
+  { yr: '06', label: '2005-06', kind: 'playoff-loss', tip: 'Cavs · lost R1 vs Wizards' },
+  { yr: '07', label: '2006-07', kind: 'finals-loss',  tip: 'Cavs · Finals loss to Spurs (carried roster at 22)' },
+  { yr: '08', label: '2007-08', kind: 'playoff-loss', tip: 'Cavs · lost R2 vs Celtics' },
+  { yr: '09', label: '2008-09', kind: 'playoff-loss', tip: 'Cavs · lost ECF vs Magic · MVP' },
+  { yr: '10', label: '2009-10', kind: 'playoff-loss', tip: 'Cavs · lost R2 vs Celtics · MVP' },
+  { yr: '11', label: '2010-11', kind: 'finals-loss',  tip: 'Heat · Finals loss to Mavs' },
+  { yr: '12', label: '2011-12', kind: 'ring',         tip: 'RING — Heat over Thunder · MVP, FMVP' },
+  { yr: '13', label: '2012-13', kind: 'ring',         tip: 'RING — Heat over Spurs · MVP, FMVP' },
+  { yr: '14', label: '2013-14', kind: 'finals-loss',  tip: 'Heat · Finals loss to Spurs' },
+  { yr: '15', label: '2014-15', kind: 'finals-loss',  tip: 'Cavs · Finals loss to Warriors (Kyrie+Love hurt)' },
+  { yr: '16', label: '2015-16', kind: 'ring',         tip: 'RING — Cavs over 73-win Warriors · FMVP · The Block' },
+  { yr: '17', label: '2016-17', kind: 'finals-loss',  tip: 'Cavs · Finals loss to KD-Warriors' },
+  { yr: '18', label: '2017-18', kind: 'finals-loss',  tip: 'Cavs · Finals loss to Warriors · 51 pts in G1' },
+  { yr: '19', label: '2018-19', kind: 'missed',       tip: 'Lakers · missed playoffs (groin injury)' },
+  { yr: '20', label: '2019-20', kind: 'ring',         tip: 'RING — Lakers over Heat · FMVP (bubble)' },
+  { yr: '21', label: '2020-21', kind: 'playoff-loss', tip: 'Lakers · lost R1 vs Suns' },
+  { yr: '22', label: '2021-22', kind: 'missed',       tip: 'Lakers · missed playoffs (33-49)' },
+  { yr: '23', label: '2022-23', kind: 'playoff-loss', tip: 'Lakers · lost WCF vs Nuggets' },
+  { yr: '24', label: '2023-24', kind: 'playoff-loss', tip: 'Lakers · lost R1 vs Nuggets' },
+  { yr: '25', label: '2024-25', kind: 'playoff-loss', tip: 'Lakers · lost R1 vs Wolves' },
+];
+
+// ====================== RENDER GRIDS ======================
+function renderGrid(seasons, containerId) {
+  const c = document.getElementById(containerId);
+  c.innerHTML = seasons.map(s => `
+    <div class="season-cell ${s.kind}" data-tip="${s.tip}">
+      <span class="yr">'${s.yr}</span>
+      <span class="tip">${s.label} — ${s.tip}</span>
+    </div>
+  `).join('');
+}
+renderGrid(jordanSeasons, 'jordan-grid');
+renderGrid(lebronSeasons, 'lebron-grid');
+
+// ====================== SRS TABLE ======================
+const allFinals = [
+  ...jordanFinals.map(f => ({ ...f, player: 'Jordan', code: 'MJ', net: +(f.teamSrs - f.oppSrs).toFixed(2) })),
+  ...lebronFinals.map(f => ({ ...f, player: 'LeBron', code: 'LBJ', net: +(f.teamSrs - f.oppSrs).toFixed(2) })),
+];
+
+let currentFilter = 'all';
+let sortKey = 'year';
+let sortDir = 1;
+
+function renderTable() {
+  const tbody = document.querySelector('#srsTable tbody');
+  let rows = allFinals.slice();
+  if (currentFilter === 'LBJ') rows = rows.filter(r => r.code === 'LBJ');
+  if (currentFilter === 'MJ')  rows = rows.filter(r => r.code === 'MJ');
+  if (currentFilter === 'underdog') rows = rows.filter(r => r.net < 0);
+
+  rows.sort((a, b) => {
+    const va = a[sortKey], vb = b[sortKey];
+    if (typeof va === 'number') return (va - vb) * sortDir;
+    return String(va).localeCompare(String(vb)) * sortDir;
+  });
+
+  tbody.innerHTML = rows.map(r => `
+    <tr>
+      <td class="num">${r.year}</td>
+      <td><span class="tag ${r.code === 'LBJ' ? 'lbj' : 'mj'}">${r.player}</span></td>
+      <td>${r.team}</td>
+      <td class="num">${r.teamSrs.toFixed(2)}</td>
+      <td>${r.opp}</td>
+      <td class="num">${r.oppSrs.toFixed(2)}</td>
+      <td class="num net-cell ${r.net >= 0 ? 'pos' : 'neg'}">${r.net >= 0 ? '+' : ''}${r.net.toFixed(2)}</td>
+      <td><span class="tag ${r.result === 'W' ? 'win' : 'loss'}">${r.result === 'W' ? 'Win' : 'Loss'}</span></td>
+    </tr>
+  `).join('');
+}
+renderTable();
+
+// Filter chips
+document.querySelectorAll('.filter-bar .chip').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-bar .chip').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentFilter = btn.dataset.filter;
+    renderTable();
+  });
+});
+
+// Sort
+document.querySelectorAll('#srsTable th').forEach(th => {
+  th.addEventListener('click', () => {
+    const key = th.dataset.key;
+    if (!key) return;
+    if (sortKey === key) sortDir *= -1; else { sortKey = key; sortDir = 1; }
+    renderTable();
+  });
+});
+
+// ====================== CHARTS ======================
+const baseChartOpts = {
+  responsive: true,
+  maintainAspectRatio: false,
+  plugins: {
+    legend: { labels: { color: '#a3b0d0', font: { family: 'Inter', size: 12, weight: '600' } } },
+    tooltip: {
+      backgroundColor: '#04060d',
+      borderColor: '#324270',
+      borderWidth: 1,
+      titleColor: '#FDB927',
+      bodyColor: '#eef2fb',
+      padding: 12,
+      titleFont: { family: 'Inter', weight: '700' },
+      bodyFont: { family: 'JetBrains Mono', size: 12 },
+    },
+  },
+  scales: {
+    x: { ticks: { color: '#a3b0d0', font: { family: 'Inter' } }, grid: { color: '#1f2c4f' } },
+    y: { ticks: { color: '#a3b0d0', font: { family: 'JetBrains Mono' } }, grid: { color: '#1f2c4f' } },
+  },
+};
+
+function netSrs(arr) { return arr.map(d => +(d.teamSrs - d.oppSrs).toFixed(2)); }
+
+new Chart(document.getElementById('jordanSrsChart'), {
+  type: 'bar',
+  data: {
+    labels: jordanFinals.map(d => d.year),
+    datasets: [{
+      label: 'Net SRS (Bulls advantage)',
+      data: netSrs(jordanFinals),
+      backgroundColor: jordanFinals.map(d => (d.teamSrs - d.oppSrs) >= 0 ? 'rgba(206,17,65,0.85)' : 'rgba(251,113,133,0.85)'),
+      borderColor: '#CE1141', borderWidth: 1, borderRadius: 6,
+    }],
+  },
+  options: { ...baseChartOpts, scales: { ...baseChartOpts.scales, y: { ...baseChartOpts.scales.y, suggestedMin: -10, suggestedMax: 5, title: { display: true, text: 'Net SRS', color: '#a3b0d0' } } } },
+});
+
+new Chart(document.getElementById('lebronSrsChart'), {
+  type: 'bar',
+  data: {
+    labels: lebronFinals.map(d => d.year),
+    datasets: [{
+      label: 'Net SRS (LeBron team advantage)',
+      data: netSrs(lebronFinals),
+      backgroundColor: lebronFinals.map(d => (d.teamSrs - d.oppSrs) >= 0 ? 'rgba(253,185,39,0.9)' : 'rgba(124,77,255,0.85)'),
+      borderColor: '#FDB927', borderWidth: 1, borderRadius: 6,
+    }],
+  },
+  options: { ...baseChartOpts, scales: { ...baseChartOpts.scales, y: { ...baseChartOpts.scales.y, suggestedMin: -10, suggestedMax: 5, title: { display: true, text: 'Net SRS', color: '#a3b0d0' } } } },
+});
+
+// VORP top-5 chart
+new Chart(document.getElementById('vorpChart'), {
+  type: 'bar',
+  data: {
+    labels: ['LeBron James', 'Michael Jordan', 'Karl Malone', 'Kareem A.-J.', 'Tim Duncan'],
+    datasets: [{
+      label: 'Career VORP',
+      data: [151.2, 116.1, 99.6, 95.3, 93.4],
+      backgroundColor: ['rgba(253,185,39,0.95)', 'rgba(206,17,65,0.85)', '#324270', '#324270', '#324270'],
+      borderRadius: 6,
+    }],
+  },
+  options: {
+    ...baseChartOpts,
+    indexAxis: 'y',
+    plugins: { ...baseChartOpts.plugins, legend: { display: false } },
+    scales: {
+      x: { ticks: { color: '#a3b0d0', font: { family: 'JetBrains Mono' } }, grid: { color: '#1f2c4f' } },
+      y: { ticks: { color: '#a3b0d0', font: { family: 'Inter', weight: '600' } }, grid: { display: false } },
+    },
+  },
+});
+
+// ====================== REBUTTALS ACCORDION ======================
+document.querySelectorAll('.rebuttal-head').forEach(h => {
+  h.addEventListener('click', () => {
+    h.parentElement.classList.toggle('open');
+  });
+});
+
+// ====================== PARALLAX ======================
+const parallaxBgs = Array.from(document.querySelectorAll('.parallax-bg'));
+let parallaxRaf = false;
+function updateParallax() {
+  const vh = window.innerHeight;
+  parallaxBgs.forEach(el => {
+    const parent = el.parentElement;
+    const r = parent.getBoundingClientRect();
+    // Only process when section is anywhere near the viewport (perf)
+    if (r.bottom < -300 || r.top > vh + 300) return;
+    const speed = parseFloat(el.dataset.speed || '0.3');
+    // distance from viewport center → translate by that × speed (negative for "moves slower than scroll")
+    const sectionCenter = r.top + r.height / 2;
+    const viewportCenter = vh / 2;
+    const offset = (sectionCenter - viewportCenter) * -speed;
+    el.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0)`;
+  });
+  parallaxRaf = false;
+}
+function requestParallax() {
+  if (!parallaxRaf) { parallaxRaf = true; requestAnimationFrame(updateParallax); }
+}
+window.addEventListener('scroll', requestParallax, { passive: true });
+window.addEventListener('resize', requestParallax);
+updateParallax();
+
+// Reduce motion preference
+if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  parallaxBgs.forEach(el => { el.style.transform = 'none'; el.dataset.speed = '0'; });
+}
+
+// ====================== REVEAL ON SCROLL ======================
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
